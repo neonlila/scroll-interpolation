@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+#sectionOne {
+  background: #e6e9f5;
+}
+
+#sectionOne,
+#sectionTwo,
+#sectionThree {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#sectionTwo,
+#sectionThree {
+  flex-direction: column;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Fixed overlay line across viewports */
+.line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 2px;
+  background: #f00c63;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 10;
+
+  /* GPU acceleration */
+  will-change: transform, width, opacity;
+
+  /* Smooth CSS transition for mouse-width expanding/shrinking */
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+/* Mouse movement expansion state */
+.line.moving {
+  width: 80px;
+  opacity: 1;
+}
+
+.hero h1 {
+  color: #ffffff;
+  user-select: none;
+}
+
+/* Keep sectionTwo content above the line layer */
+#sectionTwo h1,
+#sectionTwo p,
+#sectionThree h1,
+#sectionThree p {
+  position: relative;
+  z-index: 20;
+  color: #0d0e12;
+  max-width: 800px;
+  transition: color 0.3s ease;
+}
